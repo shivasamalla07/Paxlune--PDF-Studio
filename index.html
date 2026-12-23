@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171238"><meta name="application-name" content="Paxlune PDF Studio"><title>Paxlune — PDF Studio</title>
+<link rel="stylesheet" href="style.css">
+<header><h1 class="brand"> <img class="brand-mark" src="my-logo.png" alt="My Logo"><defs><linearGradient id="pxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect x="2" y="2" width="36" height="36" rx="11" fill="url(#pxg)"/><path d="M12 10h11a7 7 0 0 1 0 14h-5v6h-6zm6 5v4h5a2 2 0 0 0 0-4z" fill="#fff"/><path d="M25 24l5 6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg><span>Paxlune <small>PDF Studio</small></span></h1>
+<div><label class="f">Open PDF pages<input id="open" type="file" accept=".pdf" multiple></label>
+
+<button id="reorderPages" type="button">
+  ☷ Reorder Pages
+</button>
+<button id="undo">Undo</button><button id="blank">Add blank page</button><button id="conv">Convert</button></div>
+<div id="tools"><button data-t="" class="on">Scroll</button><button data-t="text">Add text</button><button data-t="white">White-out</button><button data-t="pen">Draw</button><button data-t="img">Stamp image</button>
+<button data-t="edit">Edit text</button><input id="size" type="number" value="18" min="6" title="Text size" style="width:60px"><input id="color" type="color" value="#000000">
+<label class="f">Choose stamp<input id="stamp" type="file" accept="image/*"></label><details id="customization">
+  <summary>⚙ Customization</summary>
+
+  <div id="paperSize">
+    <b>New page size</b>
+
+    <label>
+      Width (pt)
+      <input id="pageW" type="number" min="100" max="2000" value="595">
+    </label>
+
+    <label>
+      Height (pt)
+      <input id="pageH" type="number" min="100" max="3000" value="842">
+    </label>
+
+    <select id="pagePreset">
+      <option value="custom">Custom</option>
+      <option value="595,842">A4 Portrait</option>
+      <option value="842,595">A4 Landscape</option>
+      <option value="612,792">Letter</option>
+      <option value="720,720">Square</option>
+    </select>
+
+    <span class="muted">
+      These dimensions are used for new blank pages.
+    </span>
+  </div>
+</details><option value="720,720"><span class="muted">These dimensions are used for new blank pages.</span></div><span id="msg" role="status"></span></div><section id="assetbox"><div class="assethead"><b>Uploads</b><span>Upload files, then drag an item onto any page</span><label class="f">Upload files<input id="assets" type="file" accept="*/*" multiple></label></div><div id="assetlist"><span class="muted">Your uploaded assets will appear here.</span></div></section></header>
+<dialog id="cv"><h2>Convert</h2><button id="save">Edited file to PDF</button><button id="png">PDF to images</button><button id="word">PDF to Word</button><label class="f">Images to PDF<input id="imgs" type="file" accept="image/png,image/jpeg,image/webp" multiple></label><label class="f">Word to PDF<input id="docx" type="file" accept=".docx"></label><button id="cvx">Close</button></dialog>
+<div id="panel" hidden><input id="pstr" aria-label="Text" size="30"><input id="psize" type="number" min="4" step="0.5" aria-label="Size" style="width:70px"><select id="pfont" aria-label="Font"><option id="porig">Original font</option><option value="sans-serif">Sans</option><option value="serif">Serif</option><option value="monospace">Mono</option><option value="Arial, sans-serif">Arial</option><option value="Times New Roman, serif">Times New Roman</option><option value="Courier New, monospace">Courier New</option><option value="Georgia, serif">Georgia</option><option value="Verdana, sans-serif">Verdana</option><option value="Trebuchet MS, sans-serif">Trebuchet</option><option value="Comic Sans MS, cursive">Comic Sans</option><option value="Impact, sans-serif">Impact</option><option value="Segoe Script, cursive">Handwriting</option></select><input id="pcolor" type="color" aria-label="Colour"><label><input id="pbold" type="checkbox"> Bold</label><label><input id="pital" type="checkbox"> Italic</label><label id="owrap" hidden>Width <input id="owidth" type="number" min="10" step="5" style="width:70px"></label><label id="hwrap" hidden>Height <input id="oheight" type="number" min="10" step="5" style="width:70px"></label><button id="pdel">Delete selected</button><button id="pok">Done</button></div>
+<main id="pages">Your blank workspace. Add a PDF or create a page, then drag assets from the left Uploads panel.
+
+<footer class="copyright">
+  © 2026 Shiva Samalla. All rights reserved.
+</footer></main>
+
+
+
+
+
+<script src="script.js"></script></html>
